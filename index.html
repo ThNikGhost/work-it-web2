@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work it - Учись. Работай. Живи!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- AUTH SCREEN - Страница авторизации (показывается для НЕ авторизованных) -->
+        <div id="auth-screen" style="display: block;">
+            <!-- Login Screen -->
+            <div class="screen active" id="login-page">
+                <div class="login-screen">
+                    <div class="logo">Work it</div>
+                    <div class="tagline">Учись. Работай. Живи!</div>
+                    
+                    <div class="login-form">
+                        <input type="email" class="input" placeholder="Email адрес" id="login-email" required autocomplete="email">
+                        <input type="password" class="input" placeholder="Пароль" id="login-password" required autocomplete="current-password">
+                        <div class="forgot-password">
+                            <a href="#">Забыли пароль?</a>
+                        </div>
+                        <button class="btn" onclick="handleLogin()" type="submit">Войти</button>
+                        <div style="margin: 16px 0; text-align: center; color: #64748b;">или</div>
+                        <button type="button" class="btn btn-secondary" onclick="showRegisterPage()">Зарегистрироваться</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Screen -->
+            <div class="screen" id="register-page">
+                <button class="back-btn" onclick="showLoginPage()">&larr;</button>
+                <div style="padding-top: 60px;">
+                    <h2 style="margin-bottom: 8px; font-size: 24px; font-weight: 700;">Регистрация</h2>
+                    <p style="color: #64748b; margin-bottom: 32px; font-size: 16px;">Выберите тип учётной записи</p>
+                    
+                    <div class="role-tabs">
+                        <div class="role-tab active" onclick="selectUserType('specialist')">Специалист</div>
+                        <div class="role-tab" onclick="selectUserType('company')">Представитель компании</div>
+                    </div>
+                    
+                    <div class="registration-fields">
+                        <input type="text" class="input" placeholder="Фамилия *" id="reg-surname" required autocomplete="family-name">
+                        <input type="text" class="input" placeholder="Имя *" id="reg-name" required autocomplete="given-name">
+                        <input type="text" class="input" placeholder="Отчество" id="reg-patronymic" autocomplete="additional-name">
+                        <input type="text" class="input" placeholder="Страна *" id="reg-country" required autocomplete="country-name">
+                        <input type="text" class="input" placeholder="Город *" id="reg-city" required autocomplete="address-level2">
+                        <div id="company-field" style="display: none;">
+                            <input type="text" class="input" placeholder="Название компании *" id="reg-company" autocomplete="organization">
+                        </div>
+                        <input type="email" class="input" placeholder="Email адрес *" id="reg-email" required autocomplete="email">
+                        <input type="password" class="input" placeholder="Пароль (мин. 6 символов) *" id="reg-password" required minlength="6" autocomplete="new-password">
+                        <input type="password" class="input" placeholder="Подтверждение пароля *" id="reg-confirm-password" required minlength="6" autocomplete="new-password">
+                    </div>
+                    
+                    <button class="btn" onclick="handleRegister()">Зарегистрироваться</button>
+                    <div style="text-align: center; margin-top: 16px;">
+                        <a href="#" onclick="event.preventDefault(); showLoginPage();" style="color: #64748b; text-decoration: none;">Назад к входу</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP SCREEN - Основное приложение (показывается ТОЛЬКО для авторизованных) -->
+        <div id="app-screen" style="display: none;">
+
+            <!-- Top Navigation Tabs -->
+            <div class="top-nav-tabs" id="top-nav-tabs">
+            <div class="nav-tab active" onclick="showFeedTab()">
+                <div>Лента</div>
+            </div>
+            <div class="nav-tab" onclick="showSearchTab()">
+                <div>Поиск</div>
+            </div>
+            <div class="nav-tab" onclick="showMyCommunitiesTab()">
+                <div>Мои сообщества</div>
+            </div>
+            <div class="nav-tab" onclick="showProfileTab()">
+                <div>Профиль</div>
+            </div>
+        </div>
+
+            <!-- Main Content Container -->
+            <div class="screen active" id="main-content">
+            <!-- Feed Content -->
+            <div class="tab-content active" id="feed-content">
+                <div id="feed-posts-list">
+                    <!-- Feed posts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Search Content -->
+            <div class="tab-content" id="search-content">
+                <h2 class="search-title">Поиск сообществ</h2>
+                <div class="search-section">
+                    <input type="text" class="search-input" placeholder="Поиск по названию..." id="search-input-main">
+                    
+                    <div class="directions-section">
+                        <h3 class="directions-title">Направления:</h3>
+                        <div class="directions-scroll" id="category-filters-main">
+                            <div class="direction-chip active" data-category="Все">Все</div>
+                            <div class="direction-chip" data-category="Генная инженерия">Генная инженерия</div>
+                            <div class="direction-chip" data-category="Радиотехника">Радиотехника</div>
+                            <div class="direction-chip" data-category="Технологии и IT">Технологии и IT</div>
+                            <div class="direction-chip" data-category="Дизайн и творчество">Дизайн и творчество</div>
+                            <div class="direction-chip" data-category="Маркетинг">Маркетинг</div>
+                            <div class="direction-chip" data-category="Бизнес">Бизнес</div>
+                            <div class="direction-chip" data-category="Образование">Образование</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="search-communities-list">
+                    <!-- Search results will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- My Communities Content -->
+            <div class="tab-content" id="my-communities-content">
+                <div class="my-communities-header">
+                    <div class="my-communities-info">
+                        <h2 class="my-communities-title">Мои сообщества</h2>
+                        <p class="my-communities-subtitle">Сообщества, в которых вы состоите</p>
+                    </div>
+                    <button class="create-community-btn">+ Создать сообщество</button>
+                </div>
+                <div id="my-communities-posts-list">
+                    <!-- My communities posts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="tab-content" id="profile-content">
+                <!-- КРИТИЧНО: Иконки в правом верхнем углу профиля -->
+                <div class="profile-header-actions">
+                    <button id="btn-settings" class="icon-btn" onclick="showEditProfile()" title="Настройки">
+                        ⚙️
+                    </button>
+                    <button id="btn-logout" class="icon-btn" onclick="logout()" title="Выход">
+                        🚪
+                    </button>
+                </div>
+                
+                <div class="profile-header">
+                    <div class="profile-avatar">👩‍💼</div>
+                    <div class="profile-name" id="profile-name-main">Мария Иванова</div>
+                    <div class="profile-username" id="profile-username-main">@maria_ivanova</div>
+                    <div class="profile-description" id="profile-description-main">Full-stack разработчик • Любитель кофе и открытых технологий</div>
+                    <button class="btn edit-profile-btn" onclick="showEditProfile()">Редактировать профиль</button>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="info-item">
+                        <div class="info-text" id="profile-location-main">📍 Москва, Россия</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📧</div>
+                        <div class="info-text" id="profile-email-main">maria@example.com</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🎓</div>
+                        <div class="info-text" id="profile-university-main">МГУ им. М.В. Ломоносова</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📅</div>
+                        <div class="info-text" id="profile-join-date-main">С Октября 2023</div>
+                    </div>
+                    <div class="profile-status" id="profile-status-main">Статус: Специалист</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" id="stat-communities-main">12</div>
+                        <div class="stat-label">Сообщества</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number" id="stat-cases-main">24</div>
+                        <div class="stat-label">Кейсов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🏅</div>
+                        <div class="stat-number" id="stat-reputation-main">4850</div>
+                        <div class="stat-label">Репутация</div>
+                    </div>
+                </div>
+                
+                <div class="skills-section">
+                    <h3 class="section-title">Навыки</h3>
+                    <div class="skills-list" id="profile-skills-main">
+                        <!-- Skills will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="skills-section">
+                    <h3 class="section-title">Достижения</h3>
+                    <div id="profile-achievements-main">
+                        <!-- Achievements will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Community Detail Screen -->
+            <div class="screen" id="community-screen">
+            <button class="back-btn" onclick="goBackFromCommunity()">&larr;</button>
+            <div style="padding-top: 60px;">
+                <!-- Community Card -->
+                <div class="community-detail-card">
+                    <div class="community-card-layout">
+                        <div class="community-detail-avatar" id="detail-avatar">👨‍💻</div>
+                        <div class="community-card-info">
+                            <div class="community-direction-badge" id="detail-direction">Технологии и IT</div>
+                            <h2 class="community-name" id="detail-name">Разработчики будущего</h2>
+                            <div class="community-description" id="detail-description">Сообщество профессиональных разработчиков...</div>
+                            <div class="community-members-count" id="detail-members">12,543 участников</div>
+                        </div>
+                    </div>
+                    <button class="community-action-btn" id="join-btn" onclick="toggleJoin()">Подписаться</button>
+                </div>
+                
+                <!-- Cases Section -->
+                <div class="cases-section">
+                    <h3 class="section-title">Актуальные кейсы</h3>
+                    <div class="cases-carousel" id="cases-carousel">
+                        <!-- Cases will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Community Feed -->
+                <div class="community-feed-section">
+                    <h3 class="section-title">Лента сообщества</h3>
+                    <div id="community-posts-list">
+                        <!-- Posts will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+            <!-- Edit Profile Screen -->
+            <div class="screen" id="edit-profile-screen">
+            <button class="back-btn" onclick="goBackToProfile()">&larr;</button>
+            <div style="padding-top: 60px;">
+                <h2 style="margin-bottom: 32px; font-size: 24px; font-weight: 700;">Редактирование профиля</h2>
+                
+                <div class="form-group">
+                    <label class="label">Имя</label>
+                    <input type="text" class="input" id="edit-name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Местоположение</label>
+                    <input type="text" class="input" id="edit-location">
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Email</label>
+                    <input type="email" class="input" id="edit-email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Место учёбы/работы</label>
+                    <input type="text" class="input" id="edit-university">
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Название компании</label>
+                    <input type="text" class="input" placeholder="Не указано">
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Статус</label>
+                    <div class="role-tabs">
+                        <div class="role-tab active">Специалист</div>
+                        <div class="role-tab">Представитель компании</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Описание профиля</label>
+                    <textarea class="textarea" id="edit-description"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Навыки</label>
+                    <div class="skills-list mb-16" id="selected-skills">
+                        <!-- Selected skills will be populated by JavaScript -->
+                    </div>
+                    
+                    <button type="button" class="btn btn-secondary mb-16">Выбрать навыки из списка</button>
+                    
+                    <div id="skills-selector" style="max-height: 200px; overflow-y: auto;">
+                        <!-- Skills checkboxes will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="flex gap-16">
+                    <button class="btn" onclick="saveProfile()">Сохранить изменения</button>
+                </div>
+                <div style="text-align: center; margin-top: 16px;">
+                    <a href="#" onclick="goBackFromProfile()" style="color: #64748b; text-decoration: none;">Отменить изменения</a>
+                </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="components.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing app');
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
